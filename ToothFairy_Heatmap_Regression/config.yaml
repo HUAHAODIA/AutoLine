@@ -1,0 +1,31 @@
+# 示例训练配置文件 (config.yaml)
+# 使用方法: python train.py --config config.yaml
+
+data:
+  image_dir: /data/images           # 训练集图像目录
+  heatmap_dir: /data/heatmaps       # 训练集热图目录 (.npy)
+  val_image_dir: /data/val_images   # 验证集图像目录
+  val_heatmap_dir: /data/val_heatmaps  # 验证集热图目录
+  image_size: [512, 512]            # 图像统一缩放尺寸 [H, W]
+  batch_size: 4                     # 训练批大小
+  num_workers: 4                    # DataLoader 工作进程数
+  normalize: minmax                 # 归一化方式: minmax 或 zscore
+
+model:
+  in_channels: 1                    # 输入图像通道数 (灰度图为 1)
+  out_channels: 1                   # 输出热图通道数
+  width: 18                         # HRNet 基础通道宽度 (W18: 18, W32: 32, W48: 48)
+  pretrained_path: null             # 预训练权重路径, null 表示随机初始化
+
+train:
+  epochs: 100                       # 总训练轮数
+  lr: 0.001                         # 初始学习率 (AdamW)
+  weight_decay: 0.0001              # 权重衰减
+  loss: mse                         # 损失函数: mse 或 awing
+  save_dir: ./checkpoints           # 模型保存目录
+  log_interval: 10                  # 日志打印间隔 (步数)
+  resume: null                      # 断点续训路径, null 表示从头开始
+  device: cuda                      # 训练设备: cuda 或 cpu
+
+val:
+  threshold: 0.3                    # 曲线提取概率阈值 (低于此值的列将被忽略)
